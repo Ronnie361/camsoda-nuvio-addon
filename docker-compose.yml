@@ -1,0 +1,14 @@
+services:
+  camsoda-nuvio-addon:
+    build: .
+    container_name: camsoda-nuvio-addon
+    restart: unless-stopped
+    ports:
+      - "${PORT:-7000}:7000"
+    environment:
+      - PORT=7000
+      - HOST=0.0.0.0
+      - ADDON_URL=${ADDON_URL:-}
+      - ENABLE_HLS_PROXY=${ENABLE_HLS_PROXY:-true}
+      - PROXY_SIGNING_SECRET=${PROXY_SIGNING_SECRET:-}
+      - CAMSODA_COOKIE=${CAMSODA_COOKIE:-}
