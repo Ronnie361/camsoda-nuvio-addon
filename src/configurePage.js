@@ -325,7 +325,12 @@ export function renderConfigurePage({ userConfig, publicBaseUrl, enableHlsProxy 
       const encoded = encodeBase64Url(cfg);
       const url = baseUrl + '/' + encoded + '/manifest.json';
       manifestInput.value = url;
-      stremioLink.href = url.replace(/^https?:\\/\\//i, 'stremio://');
+      if (url.toLowerCase().startsWith('https://')) {
+        stremioLink.style.display = 'inline-flex';
+        stremioLink.href = 'stremio://' + url.slice(8);
+      } else {
+        stremioLink.style.display = 'none';
+      }
     }
 
     document.querySelectorAll('input, select').forEach((el) => {
